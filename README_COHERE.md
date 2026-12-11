@@ -15,9 +15,6 @@ main branch, so this branch runs from source instead of the packaged exe.
 
 ## Using it
 
-0. **Model parameters** page → set *Download cache dir* once to your Hugging
-   Face cache (e.g. `C:/Users/<you>/.cache/huggingface/hub`); the bundled
-   default config points at the upstream author's machine.
 1. **Model parameters** page → *Online model* → choose
    `CohereLabs/cohere-transcribe-2.0` (2B, best quality) or
    `CohereLabs/cohere-transcribe-2.0-nano` (450M, faster). A local folder with a
