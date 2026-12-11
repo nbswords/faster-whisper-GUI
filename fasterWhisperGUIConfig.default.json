@@ -31,7 +31,7 @@
         "saveConfig": true,
         "autoLoadModel": false,
         "language": 0,
-        "huggingface_user_token": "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",
+        "huggingface_user_token": "",
         "autoGoToOutputPage": 2,
         "autoClearTempFiles": true,
         "themeColor": "#e64ecf"

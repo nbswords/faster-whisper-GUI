@@ -29,7 +29,7 @@ from qfluentwidgets import (
 
 from .paramItemWidget import ParamWidget
 from .style_sheet import StyleSheet
-from .config import default_Huggingface_user_token, THEME_COLORS
+from .config import THEME_COLORS
 
 from .util import outputWithDateTime
 
@@ -143,6 +143,8 @@ class SettingPageNavigationInterface(ScrollArea):
         # --------------------------------------------------------------------------------------------------------------------------------------------------------------
         self.LineEdit_use_auth_token = LineEdit()
         self.LineEdit_use_auth_token.setFixedWidth(330)
+        # Empty means huggingface_hub's own login (`hf auth login` or HF_TOKEN) is used.
+        self.LineEdit_use_auth_token.setPlaceholderText("hf_...  (empty: hf auth login / HF_TOKEN)")
         self.use_auth_token_param_widget = ParamWidget(self.__tr("HuggingFace用户令牌"),
                                                         self.__tr("访问声源分析、分离模型需要提供经过许可的 HuggingFace 用户令牌。\n如果默认令牌失效可以尝试自行注册账号并生成、刷新令牌"),
                                                         self.LineEdit_use_auth_token 
@@ -239,7 +241,7 @@ class SettingPageNavigationInterface(ScrollArea):
         param["saveConfig"] = self.switchButton_saveConfig.isChecked()
         param["autoLoadModel"] = self.switchButton_autoLoadModel.isChecked() if param["saveConfig"] else False
         param["language"] = self.combox_language.currentIndex()
-        param["huggingface_user_token"] = self.LineEdit_use_auth_token.text().strip() or default_Huggingface_user_token 
+        param["huggingface_user_token"] = self.LineEdit_use_auth_token.text().strip()
         param["autoGoToOutputPage"] =  self.combox_autoGoToOutputPage.currentIndex()
         param["autoClearTempFiles"] = self.switchButton_autoClearTempFiles.isChecked()
         param["themeColor"] = self.themeColor_str

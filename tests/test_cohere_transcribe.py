@@ -105,7 +105,9 @@ class ShippedDefaultsTest(unittest.TestCase):
     def setUp(self):
         from faster_whisper_GUI.config_file import DEFAULT_CONFIG_FILE
         with open(DEFAULT_CONFIG_FILE, encoding="utf8") as config_file:
-            self.model_param = json.load(config_file)["model_param"]
+            defaults = json.load(config_file)
+        self.model_param = defaults["model_param"]
+        self.setting = defaults["setting"]
 
     def test_default_model_is_cohere(self):
         from faster_whisper_GUI.config import Model_names
@@ -115,6 +117,9 @@ class ShippedDefaultsTest(unittest.TestCase):
         self.assertFalse(self.model_param["localModel"])
         self.assertEqual(self.model_param["model_path"], "")
         self.assertEqual(self.model_param["download_root"], "")
+
+    def test_no_access_token(self):
+        self.assertEqual(self.setting["huggingface_user_token"], "")
 
 
 if __name__ == "__main__":

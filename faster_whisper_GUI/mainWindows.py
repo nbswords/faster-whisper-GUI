@@ -346,7 +346,8 @@ class MainWindows(UIMainWin):
             
     def getParamWhisperX(self) -> dict:
         dict_WhisperXParams = {}
-        dict_WhisperXParams["use_auth_token"] = self.page_setting.LineEdit_use_auth_token.text()
+        # None lets huggingface_hub fall back to the user's own login (hf auth login / HF_TOKEN).
+        dict_WhisperXParams["use_auth_token"] = self.page_setting.LineEdit_use_auth_token.text().strip() or None
 
         dict_WhisperXParams["min_speaker"] = int(self.page_output.SpinBox_min_speaker.text())
         dict_WhisperXParams["max_speaker"] = int(self.page_output.SpinBox_max_speaker.text())

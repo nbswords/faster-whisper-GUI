@@ -1,7 +1,6 @@
 # coding:utf-8
 from .cohere_transcribe.model_ids import COHERE_MODEL_NAMES
 
-default_Huggingface_user_token = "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"
 
 Language_without_space = ["ja","zh","ko","yue"]
 Language_dict = {
