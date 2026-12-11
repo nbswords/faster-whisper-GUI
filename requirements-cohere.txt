@@ -1,0 +1,22 @@
+# Runtime for FasterWhisperGUI + Cohere Transcribe 2.0 (Python 3.12).
+# torch / torchaudio come from the CUDA index; see setup_env.ps1.
+
+# Cohere Transcribe 2.0 support lives on transformers main (not in a release yet); pinned to the tested commit.
+transformers[torch,audio] @ git+https://github.com/huggingface/transformers@62de98cebec5c711df6a4286c052b12419661d11
+accelerate
+huggingface_hub
+
+# Original GUI stack
+PySide6==6.7.3
+PySide6-Fluent-Widgets==1.5.8
+faster-whisper==1.1.1
+av<14
+ffmpeg-python
+pyaudio
+nltk
+opencc-python-reimplemented
+webvtt-py
+pandas
+soundfile
+pyannote.audio==3.3.2
+matplotlib

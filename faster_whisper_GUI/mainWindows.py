@@ -878,7 +878,7 @@ class MainWindows(UIMainWin):
         speech_pad_ms = int(self.page_VAD.LineEdit_VAD_param_speech_pad_ms.text().replace(" ", ""))
 
         VAD_param["param"] = VADParameters()
-        VAD_param["param"]["onset"] = onset
+        VAD_param["param"]["threshold"] = onset
         VAD_param["param"]["min_speech_duration_ms"] = min_speech_duration_ms
         VAD_param["param"]["max_speech_duration_s"] = max_speech_duration_s
         VAD_param["param"]["min_silence_duration_ms"] = min_silence_duration_ms
