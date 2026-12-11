@@ -54,6 +54,7 @@ from .version import (
                         , __WhisperX_version__
                     )
 
+from .config_file import config_file_to_read
 from .style_sheet import StyleSheet
 from .translator import TRANSLATOR
 from resource import rc_Translater
@@ -186,7 +187,7 @@ class UIMainWin(FramelessMainWindow):
         self.initWin()
 
         # 读配置文件
-        self.readConfigJson(r"./fasterWhisperGUIConfig.json")
+        self.readConfigJson(config_file_to_read())
         # 设置配置
         self.setConfig()
 

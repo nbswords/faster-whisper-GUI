@@ -1,6 +1,7 @@
 # coding:utf-8
 """Run from the repo root: python -m unittest discover tests"""
 
+import json
 import unittest
 
 import numpy as np
@@ -96,6 +97,24 @@ class LanguageAndModelIdTest(unittest.TestCase):
     def test_recognises_cohere_repo_ids(self):
         self.assertTrue(is_cohere_model("CohereLabs/cohere-transcribe-2.0-nano"))
         self.assertFalse(is_cohere_model("large-v3"))
+
+
+class ShippedDefaultsTest(unittest.TestCase):
+    """The tracked default settings must work on anyone's machine."""
+
+    def setUp(self):
+        from faster_whisper_GUI.config_file import DEFAULT_CONFIG_FILE
+        with open(DEFAULT_CONFIG_FILE, encoding="utf8") as config_file:
+            self.model_param = json.load(config_file)["model_param"]
+
+    def test_default_model_is_cohere(self):
+        from faster_whisper_GUI.config import Model_names
+        self.assertTrue(is_cohere_model(Model_names[self.model_param["modelName"]]))
+
+    def test_no_machine_specific_paths(self):
+        self.assertFalse(self.model_param["localModel"])
+        self.assertEqual(self.model_param["model_path"], "")
+        self.assertEqual(self.model_param["download_root"], "")
 
 
 if __name__ == "__main__":

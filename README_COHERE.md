@@ -3,15 +3,31 @@
 This branch adds [Cohere Transcribe 2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
 as a second speech-recognition backend next to faster-whisper.
 
-## Setup (Windows, NVIDIA GPU)
+## Setup (Windows)
+
+Requires [uv](https://docs.astral.sh/uv/) (it fetches Python 3.12 itself).
 
 ```powershell
-.\setup_env.ps1      # Python 3.12 venv in .venv, CUDA torch, transformers from git main
+.\setup_env.ps1                 # NVIDIA GPU with a recent driver (CUDA 12.8 build)
+.\setup_env.ps1 -Torch cu126    # NVIDIA GPU with an older driver
+.\setup_env.ps1 -Torch cpu      # no NVIDIA GPU (slow, uses float32)
 .\run_gui.ps1
 ```
 
+Both scripts take `-VenvDir <path>` to put the environment somewhere other than
+`.venv` next to them.
+
 Cohere Transcribe needs Python 3.11 or newer and a transformers build from the
 main branch, so this branch runs from source instead of the packaged exe.
+
+## Settings file
+
+Defaults ship in `fasterWhisperGUIConfig.default.json`: no machine-specific
+paths, Cohere Transcribe 2.0 preselected, and an empty download folder, which
+the GUI resolves to your own `~/.cache/huggingface/hub`. Your choices are saved
+on exit to `fasterWhisperGUIConfig.json`, which is git-ignored, so personal
+paths and tokens never end up in a commit. Delete that file to return to the
+defaults.
 
 ## Using it
 
@@ -25,8 +41,9 @@ main branch, so this branch runs from source instead of the packaged exe.
    it, ja, ko, nl, pl, pt, vi, zh. Pick the language when you know it; *Auto*
    lets the model detect it, but the label shown is a guess from the script
    (Latin-script text is labelled English).
-4. VAD (optional) drops silence and lets the GUI batch speech pieces for speed.
-   Without VAD the model splits long audio at quiet points by itself.
+4. VAD (optional) drops silence before transcribing. Either way, audio is cut
+   into pieces of at most 30 s at quiet moments and processed 8 at a time, so
+   GPU memory stays flat however long the file is (about 5 GB for the 2B model).
 
 Subtitle lines are built from Cohere's 10 ms word timestamps (break at sentence
 ends, pauses over 0.8 s, 7 s or ~84 characters per line).

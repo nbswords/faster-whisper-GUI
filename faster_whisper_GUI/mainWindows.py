@@ -41,6 +41,7 @@ from .config import (
                     , CAPTURE_PARA
                 )
 
+from .config_file import USER_CONFIG_FILE
 from .modelLoad import LoadModelWorker
 from .convertModel import ConvertModel
 from .transcribe import (
@@ -1667,7 +1668,7 @@ class MainWindows(UIMainWin):
             outputWithDateTime("Exit")
             
             if self.page_setting.switchButton_saveConfig.isChecked():
-                self.saveConfig(config_file_name=os.path.abspath(r'./fasterWhisperGUIConfig.json'))
+                self.saveConfig(config_file_name=USER_CONFIG_FILE)
             
             if self.page_setting.switchButton_autoClearTempFiles.isChecked():
                 try:

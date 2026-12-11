@@ -6,8 +6,10 @@ import locale
 
 import json
 
+from .config_file import config_file_to_read
+
 try:
-    config_json = json.load(open("./fasterWhisperGUIConfig.json", "r", encoding="utf-8"))
+    config_json = json.load(open(config_file_to_read(), "r", encoding="utf-8"))
     language_config = config_json["setting"]["language"]
 except:
     language_config = 2
