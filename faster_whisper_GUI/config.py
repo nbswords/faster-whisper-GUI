@@ -1,4 +1,6 @@
 # coding:utf-8
+from .cohere_transcribe.model_ids import COHERE_MODEL_NAMES
+
 default_Huggingface_user_token = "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"
 
 Language_without_space = ["ja","zh","ko","yue"]
@@ -115,6 +117,7 @@ Preciese_list = ['int8',
                 'bfloat16'
             ]
 
+# Cohere names go last: the saved config stores the selected index.
 Model_names = [
                 "tiny", 
                 "tiny.en", 
@@ -132,6 +135,7 @@ Model_names = [
                 "distil-large-v2",
                 "distil-medium.en",
                 "distil-small.en",
+                *COHERE_MODEL_NAMES,
             ]
 
 Device_list = ["cpu", "cuda", "auto"]
